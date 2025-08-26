@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gemini Live Voice (Server-to-Server)</title>
+  <style>
+    :root { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial; }
+    body { margin: 0; padding: 24px; background: #0b1020; color: #eef2ff; }
+    .card { background: #111835; border: 1px solid #223; border-radius: 16px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    h1 { font-size: 20px; margin: 0 0 4px 0; }
+    .row { display:flex; gap:12px; align-items:center; flex-wrap: wrap; }
+    label { font-size: 12px; opacity: .8; }
+    select, input[type=text] { padding: 8px 10px; border-radius: 10px; background: #0e1733; color:#fff; border:1px solid #2a355b; }
+    button { padding: 12px 16px; font-weight: 600; border-radius: 999px; background: #4f46e5; color:#fff; border: none; cursor: pointer; }
+    button.secondary { background: #334155; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .pill { padding:4px 8px; border-radius: 999px; background: #1f2a49; font-size: 12px; }
+    .log { background:#0a122a; border-radius: 12px; padding:12px; height: 140px; overflow:auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .transcripts { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+    .meter { height: 8px; background: #1f2a49; border-radius: 999px; overflow: hidden; }
+    .meter > div { height: 100%; background: #22d3ee; width: 0%; transition: width .05s linear; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🔊 Gemini Live — Native Audio Dialog (server‑to‑server)</h1>
+    <div class="row" style="margin-top:8px;margin-bottom:16px;">
+      <div class="pill">24 kHz PCM out · 16 kHz PCM in</div>
+      <div class="pill" id="status">Disconnected</div>
+    </div>
+    <div class="row" style="gap:16px;margin-bottom:12px;">
+      <div>
+        <label>Language</label><br>
+        <select id="language"></select>
+      </div>
+      <div>
+        <label>Voice (Chirp 3 HD)</label><br>
+        <input id="voice" type="text" value="en-US-Chirp3-HD-Aoede" size="26" />
+      </div>
+      <div style="flex:1"></div>
+      <button id="connect">Connect</button>
+      <button id="mic" disabled>🎙️ Start talking</button>
+      <button id="stop" class="secondary" disabled>⏹ Stop</button>
+    </div>
+    <div class="meter"><div id="vu"></div></div>
+    <div class="transcripts" style="margin-top:14px;">
+      <div>
+        <label>Your speech → text</label>
+        <div class="log" id="inLog"></div>
+      </div>
+      <div>
+        <label>Model speech → text</label>
+        <div class="log" id="outLog"></div>
+      </div>
+    </div>
+    <div style="margin-top:12px;">
+      <label>Type to ask (Enter to send)</label>
+      <input id="text" type="text" placeholder="Ask about Revolt Motors…" style="width:100%;" />
+    </div>
+  </div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
